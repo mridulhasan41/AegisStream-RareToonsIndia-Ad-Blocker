@@ -1,0 +1,149 @@
+/**
+ * AegisStream Automated CSS Element Zapping
+ * Immediate declarative suppression of transparent overlays, floating corner ad boxes,
+ * and malicious popunder wrappers.
+ */
+
+/* Zapped element state applied by Aegis MutationObserver and click detector */
+[data-aegis-zapped],
+[data-aegis-zapped="true"],
+[data-aegis-zapped="banner"],
+[data-aegis-zapped="overlay"] {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0px !important;
+  height: 0px !important;
+  max-width: 0px !important;
+  max-height: 0px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  clip: rect(0, 0, 0, 0) !important;
+  position: absolute !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  z-index: -99999 !important;
+}
+
+/* Streaming site click traps & invisible full-viewport overlays */
+div[id*="popunder"],
+div[class*="popunder"],
+div[id*="ad-overlay"],
+div[class*="ad-overlay"],
+div[id*="click-trap"],
+div[class*="click-trap"],
+div[id*="transparent-overlay"],
+div[class*="transparent-overlay"],
+a[id*="ad-overlay"],
+a[class*="ad-overlay"],
+a[id*="click-trap"],
+a[class*="click-trap"],
+div[id="tg-popup-overlay"],
+div[class*="tg-overlay"],
+div[style*="2147483647"]:not(:has(video)):not(:has(iframe[src*="streamtape"])):not(:has(iframe[src*="dood"])):not(:has(iframe[src*="mp4upload"])):not(:has(iframe[src*="filemoon"])):empty {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Floating, bouncing, and corner drifting rectangular ad boxes */
+div[class*="floating-banner"]:not(:has(video)),
+div[class*="floating-ad"]:not(:has(video)),
+div[id*="floating-banner"]:not(:has(video)),
+div[id*="floating-ad"]:not(:has(video)),
+div[class*="corner-ad"]:not(:has(video)),
+div[id*="corner-ad"]:not(:has(video)),
+div[class*="drifting-ad"]:not(:has(video)),
+div[class*="sticky-ad"]:not(:has(video)),
+div[class*="ad-slider"]:not(:has(video)),
+div[class*="bottom-ad"]:not(:has(video)),
+div[id*="bottom-ad"]:not(:has(video)) {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Ad iframes injected from known networks */
+iframe[src*="apotomecoria"],
+iframe[src*="betimemithra"],
+iframe[src*="ferthhagboat"],
+iframe[src*="cozieswarned"],
+iframe[src*="sidhebreaths"],
+iframe[src*="llvpn"],
+iframe[src*="adsterra"],
+iframe[src*="syndication"],
+iframe[src*="propellerads"],
+iframe[src*="clickadu"],
+iframe[src*="monetag"],
+iframe[src*="exoclick"],
+iframe[src*="ad-maven"],
+iframe[src*="alwingulla"],
+iframe[src*="highperformancegate"],
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[src*="servenobid"],
+iframe[src*="bet365"],
+iframe[src*="1xbet"] {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+
+/* Injected fake close buttons used by streaming ad traps */
+div[class*="ad-box"] > .close-btn,
+div[class*="ad-container"] > .close-btn,
+div[class*="banner"] > .close-button,
+a[class*="ad-close"] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* --- EXPLICIT SAFEGUARDS FOR VIDEO PLAYERS, STEP BUTTONS & DOWNLOAD CONTROLS --- */
+video,
+audio,
+media-player,
+media-controller,
+.jwplayer,
+.video-js,
+.plyr,
+#player,
+#vplayer,
+#playerWrapper,
+.player-container,
+#download,
+.download-button,
+.btn-download,
+.download-btn,
+.btn-success,
+.dl-btn,
+.dl-card,
+.dl-card-mq,
+[data-dl-url],
+.download-options,
+.download-options a,
+[download],
+a[href*="groovy.monster"],
+a[href*="/download/"],
+#goBtn,
+a.btn,
+[data-href*="zipper"],
+[data-href*="ziptron"],
+#landing,
+form#landing,
+form[action*="codedew"] input[type="submit"],
+form[action*="codedew"] button,
+form[action*="animetoonhindi"] input[type="submit"],
+form[action*="animetoonhindi"] button,
+a[href*="t.co/"] {
+  pointer-events: auto !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+
+#goBtn,
+.dl-btn {
+  position: relative !important;
+  z-index: 9999 !important;
+}

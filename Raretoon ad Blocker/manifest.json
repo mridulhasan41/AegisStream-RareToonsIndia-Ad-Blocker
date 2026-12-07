@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "AegisStream - Streaming Ad & Redirect Shield",
+  "version": "1.2.0",
+  "description": "Engineered shield neutralizing aggressive redirects, invisible click overlays, and roaming floating banners on ad-heavy streaming sites.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "tabs",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AegisStream - Protection Active",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/mark-explicit.js",
+        "scripts/inject-main.js",
+        "scripts/helper-rules.js",
+        "styles/zap.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

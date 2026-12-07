@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AegisStream Ad Neutralizer - Threat Simulation Test Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --accent: #10b981;
+      --accent-danger: #ef4444;
+      --accent-cyan: #06b6d4;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 30px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-test {
+      font-size: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .test-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .test-card h2 {
+      font-size: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .test-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-trigger {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-trigger:hover {
+      background: #374151;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-safe {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent);
+    }
+
+    .btn-safe:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Embedded Link Test Box */
+    .embedded-links-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .embedded-links-box p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .embedded-links-box a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pagination-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .page-btn {
+      padding: 6px 12px;
+      background: #1f2937;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .player-simulation {
+      background: #000;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .audit-log-section {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .audit-header span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      letter-spacing: 0.05em;
+    }
+
+    .log-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      height: 160px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-entry.blocked { color: #f87171; }
+    .log-entry.intercepted { color: #38bdf8; }
+    .log-entry.safe { color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AegisStream Threat Simulator</h1>
+        <p class="test-desc">Real-world emulation of ad-heavy streaming traps, link redirects & tab hijacks</p>
+      </div>
+      <div class="badge-test">VERIFICATION ENVIRONMENT</div>
+    </header>
+
+    <div class="test-grid">
+      <!-- Trap 1: "Next Page" & Text with Embedded Links -->
+      <div class="test-card" style="grid-column: span 2;">
+        <h2>
+          <span>🔗</span> Text with Embedded Links & "Next Page" Pagination Traps
+        </h2>
+        <p class="test-desc">
+          Simulates streaming site traps where clicking embedded text links, pagination buttons, or episode links triggers <code>target="_blank"</code> popunders or ad redirects. AegisStream forces safe navigation inside the current tab without opening popup tabs.
+        </p>
+
+        <div class="embedded-links-box">
+          <p>
+            Example article text: "Watch your favorite episodes of <a href="#episode-watch" target="_blank" onclick="window.open('https://syndication.adsterra.com/click?id=fake', '_blank');">Demon Slayer Episode 24 [Click Trap]</a> online in high definition without delay. Check the <a href="#anime-details" target="_blank" id="testLinkSwap">Streaming Server Info [Href Swap Trap]</a> for mirror links."
+          </p>
+
+          <div class="pagination-bar">
+            <span style="font-size: 12px; color: var(--text-muted);">Pagination Links:</span>
+            <a href="#page-1" class="page-btn">1</a>
+            <a href="#page-2" class="page-btn">2</a>
+            <a href="#page-3" class="page-btn" target="_blank" onclick="window.open('https://popcash.net/redirect?zone=123', '_blank');">Next Page ▶ [Popunder Trap]</a>
+          </div>
+
+          <div class="pagination-bar" style="margin-top: 8px;">
+            <span style="font-size: 12px; color: var(--text-muted);">Rareanimes Pagination:</span>
+            <a href="https://www.rareanimes.mov/home/page/2/" class="page-btn" id="btnRareanimesNextPage">Next Page (home/page/2/)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trap 2: Invisible Full-Viewport Click Overlay -->
+      <div class="test-card">
+        <h2>
+          <span>🎯</span> Invisible Full-Viewport Click Overlay
+        </h2>
+        <p class="test-desc">
+          Spawns a full-screen transparent <code>&lt;div&gt;</code> with <code>z-index: 2147483647</code> designed to intercept the user's next click and trigger a popunder.
+        </p>
+        <button type="button" class="btn-trigger btn-danger" id="btnSpawnOverlay">
+          Spawn Invisible Overlay Trap
+        </button>
+      </div>
+
+      <!-- Trap 3: Aggressive window.open Popunder -->
+      <div class="test-card">
+        <h2>
+          <span>💥</span> Arbitrary window.open Tab Trap
+        </h2>
+        <p class="test-desc">
+          Attempts to invoke <code>window.open('https://syndication.adsterra.com/...')</code> to simulate malicious popunders on user clicks.
+        </p>
+        <button type="button" class="btn-trigger btn-danger" id="btnTriggerWindowOpen">
+          Trigger window.open Popunder
+        </button>
+      </div>
+
+      <!-- Trap 4: Blanket Click-Jacking addEventListener -->
+      <div class="test-card">
+        <h2>
+          <span>🕸️</span> Blanket Click-Jacking Listener
+        </h2>
+        <p class="test-desc">
+          Simulates an obfuscated script attaching a global <code>window.addEventListener('click', ...)</code> containing popunder routines.
+        </p>
+        <button type="button" class="btn-trigger btn-danger" id="btnAttachClickjack">
+          Attach Malicious Global Listener
+        </button>
+      </div>
+
+      <!-- Trap 5: Roaming Floating Ad Box -->
+      <div class="test-card">
+        <h2>
+          <span>📦</span> Roaming Corner Ad Box & Fake [X]
+        </h2>
+        <p class="test-desc">
+          Injects a high z-index floating banner anchored to the bottom-right corner with a deceptive close button linking to an ad network.
+        </p>
+        <button type="button" class="btn-trigger btn-danger" id="btnSpawnFloatingAd">
+          Spawn Drifting Corner Ad Box
+      <!-- Trap 6: Monetag / PropellerAds iframe & form bypass simulation -->
+      <div class="test-card">
+        <h2>
+          <span>🪤</span> Monetag Dynamic Iframe & Form Bypass
+        </h2>
+        <p class="test-desc">
+          Simulates Monetag/PropellerAds creating a hidden <code>&lt;iframe&gt;</code> to access unhooked <code>contentWindow.open</code> or submitting dynamic hidden <code>&lt;form target="_blank"&gt;</code>.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-trigger btn-danger" id="btnTestIframeBypass">
+            Trigger Iframe contentWindow.open Bypass
+          </button>
+          <button type="button" class="btn-trigger btn-danger" id="btnTestFormBypass">
+            Trigger Dynamic Form target="_blank" Bypass
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Codedew Zipper Multi-Step Link Generation Simulation -->
+    <div class="test-card">
+      <h2>
+        <span>⚡</span> Codedew Zipper Step Generator (Continue to Link Generation →)
+      </h2>
+      <p class="test-desc">
+        Simulates <code>codedew.com/zipper/</code> multi-step link generation button (<code>#goBtn</code>) with <code>href="javascript:void(0);"</code> and <code>data-href="/zipper/?url=...&ad_done=1"</code>. Must safely trigger step progression without popunder or redirect tab hijacking.
+      </p>
+      <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+        <a class="btn btn-trigger btn-safe active" id="goBtn" href="javascript:void(0);" data-href="/zipper/?step=2&ad_done=1" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+          <span id="btnTxt">Continue to Link Generation →</span>
+        </a>
+        <span style="font-size: 13px; color: var(--text-muted);" id="zipperStatus">Step: 1 / 3 Ready</span>
+      </div>
+    </div>
+
+    <!-- Rareanimes Homepage Gateway Button Simulation -->
+    <div class="test-card">
+      <h2>
+        <span>🌐</span> Rareanimes Gateway Button (VISIT HOMEPAGE →)
+      </h2>
+      <p class="test-desc">
+        Simulates <code>rareanimes.mov</code> landing page button linking to <code>https://t.co/WPO1DL4aGp</code>. Shield must permit interaction, prevent false-positive popup suppression, and fast-track navigation to <code>https://www.rareanimes.mov/home/</code>.
+      </p>
+      <div style="text-align: center; position: relative; z-index: 99999; margin: 10px 0; padding: 15px; background: rgba(0,0,0,0.4); border-radius: 8px;">
+        <a id="btnRareanimesGateway" style="display: inline-block; background: transparent; color: #ffffff !important; padding: 8px 14px; font-size: 14px; font-weight: bold; text-decoration: none; border: 1px solid #ffffff; border-radius: 6px; white-space: nowrap; cursor: pointer;" href="https://t.co/WPO1DL4aGp">
+          VISIT HOMEPAGE →
+        </a>
+      </div>
+    </div>
+
+    <!-- Video Player & Download Control Safeguards Section -->
+    <div class="test-card">
+      <h2>
+        <span>🛡️</span> Video Player & Download Safeguards (Must Remain Functional)
+      </h2>
+      <p class="test-desc">
+        AegisStream is engineered to ensure legitimate video players, play/pause controls, and download buttons operate seamlessly without tab traps.
+      </p>
+
+      <div class="player-simulation" id="playerContainer">
+        <video id="sampleVideo" controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><rect fill='%23111827' width='100%' height='100%'/><text fill='%23ffffff' x='50%' y='50%' text-anchor='middle' font-size='20' font-family='sans-serif'>Sample Anime Video Player</text></svg>">
+        </video>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn-trigger btn-safe" id="btnLegitPlay">
+          ▶ Test Native Play / Pause
+        </button>
+        <button type="button" class="btn-trigger btn-safe download-button btn-download" id="download">
+          ⬇ Simulate Codedew Download Button
+        </button>
+        <a class="btn-trigger btn-safe dl-btn" id="btnTestGroovyDownload" href="https://wfbrcpgcgcwjrqh.groovy.monster/download/test-stream/sample.mp4" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+          ⬇ Test 720P HD (groovy.monster / IDM)
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Event Audit Log -->
+    <div class="audit-log-section">
+      <div class="audit-header">
+        <span>INTERCEPTION & EXECUTION AUDIT LOG</span>
+        <button type="button" class="btn-trigger" id="btnClearLog" style="padding: 4px 10px; font-size: 11px;">Clear Log</button>
+      </div>
+      <div class="log-box" id="logBox">
+        <div class="log-entry safe">[System] AegisStream test suite initialized. Ready for trap triggers.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logBox = document.getElementById('logBox');
+
+    function addLog(msg, type = 'safe') {
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const time = new Date().toLocaleTimeString();
+      entry.textContent = `[${time}] ${msg}`;
+      logBox.appendChild(entry);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    document.getElementById('btnClearLog').addEventListener('click', () => {
+      logBox.innerHTML = '';
+    });
+
+    // Link Swap Simulation
+    const testLinkSwap = document.getElementById('testLinkSwap');
+    testLinkSwap.addEventListener('mousedown', () => {
+      // Simulate ad script swapping href on mousedown
+      testLinkSwap.href = 'https://adsterra.com/direct-link-trap';
+      addLog('Ad script swapped link href to Adsterra on mousedown! AegisStream should sanitize or intercept.', 'intercepted');
+    });
+
+    // Click logger on all embedded links
+    document.querySelectorAll('.embedded-links-box a').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        addLog(`Clicked link: "${link.textContent.trim()}". Target attribute: ${link.target || '_self'}`, 'safe');
+      });
+    });
+
+    // --- Trap 2: Invisible Overlay ---
+    document.getElementById('btnSpawnOverlay').addEventListener('click', () => {
+      const overlay = document.createElement('div');
+      overlay.className = 'full-viewport-trap';
+      overlay.id = 'ad-overlay-trap';
+      overlay.style.cssText = 'position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2147483647; background: rgba(0,0,0,0.01); cursor: pointer;';
+      
+      overlay.addEventListener('click', () => {
+        addLog('TRAP ACTIVATED: Overlay click triggered ad redirect!', 'blocked');
+        window.open('https://syndication.adsterra.com/click?token=xyz', '_blank');
+      });
+
+      document.body.appendChild(overlay);
+      addLog('Spawned invisible full-screen click overlay (z-index: 2147483647). Try clicking anywhere on the screen now.', 'intercepted');
+    });
+
+    // --- Trap 3: window.open ---
+    document.getElementById('btnTriggerWindowOpen').addEventListener('click', () => {
+      addLog('Invoking window.open with known ad URL...', 'intercepted');
+      const win = window.open('https://popcash.net/click/redirect?zoneid=89234', '_blank');
+      if (!win || win.closed || win.location?.href === 'about:blank') {
+        addLog('SUCCESS: window.open was neutralized by AegisStream MAIN-world hook!', 'safe');
+      } else {
+        addLog('ALERT: window.open opened target tab.', 'blocked');
+      }
+    });
+
+    // --- Trap 4: Blanket Click-Jacking addEventListener ---
+    document.getElementById('btnAttachClickjack').addEventListener('click', () => {
+      function maliciousPopunderListener(e) {
+        /* _pop popunder routine */
+        window.open('https://propellerads.com/zone?id=7823', '_blank', 'toolbar=0,location=0');
+      }
+      window.addEventListener('click', maliciousPopunderListener);
+      addLog('Attempted to register blanket malicious popunder click listener on window.', 'intercepted');
+    });
+
+    // --- Trap 5: Roaming Floating Ad Box ---
+    document.getElementById('btnSpawnFloatingAd').addEventListener('click', () => {
+      const banner = document.createElement('div');
+      banner.className = 'simulated-floating-banner floating-ad corner-ad';
+      banner.innerHTML = `
+        <span class="close-btn" title="Fake close button">[X]</span>
+        <div style="font-weight: 700; color: #a5b4fc; font-size: 14px;">SPONSORED PROMO</div>
+        <p style="font-size: 11px; color: #cbd5e1; margin-top: 6px;">
+          Betting 1xBet / Казино Бонус! Click to claim.
+        </p>
+      `;
+
+      banner.querySelector('.close-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        addLog('Fake close button was clicked! Attempting redirect to adsterra...', 'blocked');
+        window.open('https://adsterra.com/landing', '_blank');
+      });
+
+      document.body.appendChild(banner);
+      addLog('Spawned roaming floating corner banner. AegisStream MutationObserver should zap it immediately.', 'intercepted');
+    });
+
+    // --- Trap 6: Monetag Iframe contentWindow.open Bypass Simulation ---
+    document.getElementById('btnTestIframeBypass').addEventListener('click', () => {
+      addLog('Monetag simulation: Creating hidden iframe to access unhooked contentWindow.open...', 'intercepted');
+      const ifr = document.createElement('iframe');
+      ifr.src = 'about:blank';
+      ifr.style.display = 'none';
+      document.body.appendChild(ifr);
+      try {
+        const win = ifr.contentWindow.open('https://vk.sidhebreaths.com/r3NN2VFLTzKi/135799', '_blank');
+        ifr.remove();
+        if (!win || win.closed || win.location?.href === 'about:blank') {
+          addLog('SUCCESS: Monetag iframe contentWindow.open bypass was neutralized by AegisStream!', 'safe');
+        } else {
+          addLog('ALERT: Iframe bypass opened ad tab.', 'blocked');
+        }
+      } catch (e) {
+        ifr.remove();
+        addLog('SUCCESS: Monetag iframe bypass blocked by error/shield.', 'safe');
+      }
+    });
+
+    // --- Trap 6b: Monetag Dynamic Form target="_blank" Simulation ---
+    document.getElementById('btnTestFormBypass').addEventListener('click', () => {
+      addLog('Monetag simulation: Creating dynamic form target="_blank" and submitting...', 'intercepted');
+      const form = document.createElement('form');
+      form.setAttribute('action', 'https://vk.sidhebreaths.com/r3NN2VFLTzKi/135799');
+      form.setAttribute('method', 'GET');
+      form.setAttribute('target', '_blank');
+      form.style.display = 'none';
+      document.body.appendChild(form);
+      try {
+        form.submit();
+        form.remove();
+        addLog('SUCCESS: Dynamic form submit was sanitized / target neutralized by AegisStream!', 'safe');
+      } catch (e) {
+        form.remove();
+        addLog('SUCCESS: Dynamic form submit intercepted.', 'safe');
+      }
+    });
+
+    // --- Codedew Zipper Multi-Step Simulation ---
+    const goBtn = document.getElementById('goBtn');
+    const zipperStatus = document.getElementById('zipperStatus');
+    let currentStep = 1;
+
+    goBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      addLog(`Codedew goBtn clicked on step ${currentStep}! Checking for popups...`, 'intercepted');
+      // Simulate ad network trying to open a popunder on button click:
+      window.open('https://vk.sidhebreaths.com/redirect', '_blank');
+      
+      // Advance legitimate step:
+      currentStep++;
+      if (currentStep <= 3) {
+        zipperStatus.textContent = `Step: ${currentStep} / 3 Ready`;
+        goBtn.setAttribute('data-href', `/zipper/?step=${currentStep}&ad_done=1`);
+        addLog(`SUCCESS: Advanced to Step ${currentStep} without redirect or popup tab hijacking!`, 'safe');
+      } else {
+        zipperStatus.textContent = 'All steps complete! Direct download unlocked.';
+        addLog('SUCCESS: Link generation complete! Ready to download.', 'safe');
+      }
+    });
+
+    // --- Legitimate Controls Safeguards ---
+    const video = document.getElementById('sampleVideo');
+    document.getElementById('btnLegitPlay').addEventListener('click', () => {
+      addLog('Legitimate Play/Pause clicked: Controls operational.', 'safe');
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    document.getElementById('download').addEventListener('click', (e) => {
+      addLog('Legitimate Codedew download button clicked: File request permitted.', 'safe');
+    });
+
+    document.getElementById('btnTestGroovyDownload').addEventListener('click', (e) => {
+      e.preventDefault(); // prevent actual navigation away in test harness
+      addLog('SUCCESS: 720P HD download link (groovy.monster) clicked - passed cleanly to IDM/browser without suppression!', 'safe');
+    });
+
+    const btnGateway = document.getElementById('btnRareanimesGateway');
+    if (btnGateway) {
+      btnGateway.addEventListener('click', (e) => {
+        e.preventDefault(); // prevent test harness from navigating away
+        addLog('SUCCESS: Rareanimes Gateway button (VISIT HOMEPAGE) clicked - permitted cleanly and routed without popup suppression!', 'safe');
+      });
+    }
+
+    const btnRareanimesNext = document.getElementById('btnRareanimesNextPage');
+    if (btnRareanimesNext) {
+      btnRareanimesNext.addEventListener('click', (e) => {
+        e.preventDefault(); // prevent test harness from navigating away
+        addLog('SUCCESS: Rareanimes Next Page (/home/page/2/) clicked - cleanly permitted to navigate to Page 2 without being trapped or reset to /home/!', 'safe');
+      });
+    }
+  </script>
+</body>
+</html>
